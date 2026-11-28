@@ -1,16 +1,17 @@
 {
   "name": "AFK Bot",
   "bot-account": {
-    "username": "ORVYTHMC",
+    "username": "OWNERBOT",
     "password": "",
     "type": "offline"
   },
-  "server": {
-    "ip": "orvythmc.sadhost.com",
-    "port": 27778,
-    "version": "1.20.1",
+   "server": {
+    "ip": "shivamgamermc.aternos.me",
+    "port": 62903,
+    "version": "26.1.2",
     "try-creative": false
   },
+
   "position": {
     "enabled": true,
     "x": 0,
@@ -19,7 +20,7 @@
   },
   "utils": {
     "auto-auth": {
-      "enabled": true,
+      "enabled": false,
       "password": "DarkZyroxback"
     },
     "anti-afk": {
