@@ -4,17 +4,23 @@ function randomMs(minMs, maxMs) {
 
 function setupLeaveRejoin(bot, createBot) {
     // Timers
+    let leaveTimer = null
     let jumpTimer = null
     let jumpOffTimer = null
 
     // State
     let stopped = false
 
-    function cleanup() {
-        stopped = true
+    function clearTimers() {
+        if (leaveTimer) clearTimeout(leaveTimer)
         if (jumpTimer) clearTimeout(jumpTimer)
         if (jumpOffTimer) clearTimeout(jumpOffTimer)
-        jumpTimer = jumpOffTimer = null
+        leaveTimer = jumpTimer = jumpOffTimer = null
+    }
+
+    function cleanup() {
+        stopped = true
+        clearTimers()
     }
 
     function scheduleNextJump() {
@@ -22,7 +28,9 @@ function setupLeaveRejoin(bot, createBot) {
 
         bot.setControlState('jump', true)
         jumpOffTimer = setTimeout(() => {
-            bot.setControlState('jump', false)
+            if (!stopped && bot.entity) {
+                bot.setControlState('jump', false)
+            }
         }, 300)
 
         // Random anti-AFK jump every 20s to 2m
@@ -31,10 +39,25 @@ function setupLeaveRejoin(bot, createBot) {
     }
 
     bot.once('spawn', () => {
-        cleanup()
+        clearTimers()
         stopped = false
-        console.log('[AFK] Continuous AFK mode active (auto-leave disabled)')
+
+        // Stay connected for 2 to 5 minutes, then leave so index.js rejoins
+        const stayTime = randomMs(2 * 60 * 1000, 5 * 60 * 1000)
+        console.log(`[AFK] Leave/rejoin active — will leave in ${Math.round(stayTime / 1000)}s`)
+
         scheduleNextJump()
+
+        leaveTimer = setTimeout(() => {
+            if (stopped) return
+            console.log('[AFK] Leaving server for scheduled rejoin...')
+            cleanup()
+            try {
+                bot.quit()
+            } catch (e) {
+                // ignore if already closed
+            }
+        }, stayTime)
     })
 
     bot.on('end', () => {
