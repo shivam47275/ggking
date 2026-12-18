@@ -6,9 +6,9 @@
     "type": "offline"
   },
    "server": {
-    "ip": "shivamgamermc.aternos.me",
+    "ip": "copyapplemc.play.hosting",
     "port": 62903,
-    "version": "26.1.2",
+    "version": "1.21.1",
     "try-creative": false
   },
 
@@ -33,7 +33,7 @@
       "repeat-delay": 120,
       "messages": [
         "I'm a regular player",
-        "Subscribe to SoloPlayz!",
+        "Subscribe to shivam!",
         "Want Cheap Premium Server? https://discord.gg/VRMUnDkf95"
       ]
     },
@@ -43,9 +43,9 @@
     "max-reconnect-delay": 120000
   },
   "movement": {
-    "enabled": true,
+    "enabled": false,
     "circle-walk": {
-      "enabled": true,
+      "enabled": false,
       "radius": 4,
       "speed": 3000
     },
