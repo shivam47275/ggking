@@ -1,12 +1,12 @@
 {
   "name": "AFK Bot",
   "bot-account": {
-    "username": "AFKBOT",
+    "username": "shi",
     "password": "",
     "type": "offline"
   },
   "server": {
-    "ip": "copyapplemc.play.hosting",
+    "ip": "fireblaze.play.hosting",
     "port": 25565,
     "version": "1.21.11",
     "try-creative": false
